@@ -2,3 +2,8 @@
 /Users/gorkemucar/JavaOOP/src/main/java/org/gorkem/javaoop/model/Employee.java
 /Users/gorkemucar/JavaOOP/src/main/java/org/gorkem/javaoop/model/Manager.java
 /Users/gorkemucar/JavaOOP/src/main/java/org/gorkem/javaoop/model/Worker.java
+/Users/gorkemucar/JavaOOP/src/main/java/org/gorkem/javaoop/transaction/Auditable.java
+/Users/gorkemucar/JavaOOP/src/main/java/org/gorkem/javaoop/transaction/Fatura.java
+/Users/gorkemucar/JavaOOP/src/main/java/org/gorkem/javaoop/transaction/Payable.java
+/Users/gorkemucar/JavaOOP/src/main/java/org/gorkem/javaoop/transaction/PayableFilter.java
+/Users/gorkemucar/JavaOOP/src/main/java/org/gorkem/javaoop/transaction/SaatlikCalisan.java

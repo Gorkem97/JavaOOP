@@ -4,30 +4,37 @@
  */
 package org.gorkem.javaoop.model;
 
+import org.gorkem.javaoop.transaction.Payable;
+
 /**
  *
  * @author gorkemucar
  */
-public abstract class Employee {
+public abstract class Employee implements Payable {
 
-    public final int defWage = 100;
+    public static final int DEFAULT_WAGE = 100;
     private String name;
     private String status = "employee";
     private double wage;
+    private final taxType tType = taxType.INCOME;
+    private paymentType pType;
 
     public Employee() {
-        name = "unknown employee";
-        wage = 100;
+        this("unknown employee");
     }
 
     public Employee(String name) {
-        this.name = name;
-        wage = 100;
+        this(name, DEFAULT_WAGE);
     }
 
     public Employee(String name, double wage) {
+        this(name, wage, DEFAULT_PAYMENT_TYPE);
+    }
+
+    public Employee(String name, double wage, paymentType pType) {
         this.name = name;
         this.wage = wage;
+        this.pType = pType;
     }
 
     public void incrementWage(double amount) {
@@ -62,6 +69,26 @@ public abstract class Employee {
 
     public double totalPay() {
         return wage + calculateBonus();
+    }
+
+    @Override
+    public double getPaymentAmount() {
+        return totalPay();
+    }
+
+    @Override
+    public taxType getTaxType() {
+        return tType;
+    }
+
+    @Override
+    public paymentType getPaymentType() {
+        return pType;
+    }
+
+    @Override
+    public String getPayeeName() {
+        return this.name;
     }
 
 }
