@@ -3,7 +3,6 @@ package org.gorkem.javaoop;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
-
 import org.gorkem.javaoop.music.HistoryLogger;
 import org.gorkem.javaoop.music.MusicPlayer;
 import org.gorkem.javaoop.music.PlayerObserver;
