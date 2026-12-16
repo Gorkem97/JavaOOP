@@ -17,28 +17,49 @@ public class MusicPlayer {
     }
 
     public void addObserver(PlayerObserver observer) {
-        // TODO [R2.1]: observer null ise yoksay.
-        // Aynı observer zaten kayıtlıysa (referans == ile kontrol) tekrar ekleme.
-        // Yer varsa observers[observerCount++] = observer olarak ekle.
-        throw new UnsupportedOperationException("TODO R2.1");
+
+        if (observer == null || observerCount >= observers.length) {
+            return;
+        }
+
+        for (int i = 0; i < observerCount; i++) {
+            if (observers[i] == observer) {
+                return;
+            }
+        }
+        observers[observerCount++] = observer;
     }
 
     public void removeObserver(PlayerObserver observer) {
-        // TODO [R2.2]: observers içinde == ile eşleşen observer'ı bul.
-        // Bulursan sonraki elemanları bir sola kaydır, son boşluğu null yap ve observerCount'u azalt.
-        throw new UnsupportedOperationException("TODO R2.2");
+        boolean found = false;
+        for (int i = 0; i < observerCount; i++) {
+            if (found) {
+                observers[i - 1] = observers[i];
+            } else if (observers[i] == observer) {
+                found = true;
+                observers[i] = null;
+            }
+        }
+        if (found) {
+            observerCount--;
+        }
     }
 
     private void notifyObservers(Song song, int index) {
-        // TODO [R2.3]: 0 .. observerCount - 1 aralığındaki her observer için
-        // onTrackChanged(song, index) metodunu çağır.
-        throw new UnsupportedOperationException("TODO R2.3");
+        for (int i = 0; i < observerCount; i++) {
+            observers[i].onTrackChanged(song, index);
+        }
     }
 
     public void playAll() {
+        currentIndex = 0;
+        for (Song song : playlist) {
+            currentSong = song;
+            notifyObservers(currentSong, currentIndex);
+            currentIndex++;
+        }
         // TODO [R2.4]: playlist üzerinde for-each ile gez.
         // currentIndex'i 0'dan başlatarak her şarkıda currentSong ve currentIndex'i güncelle
         // ve notifyObservers(currentSong, currentIndex) çağır.
-        throw new UnsupportedOperationException("TODO R2.4");
     }
 }

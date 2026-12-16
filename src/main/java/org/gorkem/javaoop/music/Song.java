@@ -28,7 +28,12 @@ public class Song implements Comparable<Song> {
     public int compareTo(Song other) {
         // TODO [R3.1]: Doğal sıralama: süreye (durationSeconds) göre artan sırada karşılaştır.
         // Süreler eşitse başlığa (title.compareTo(other.title)) göre alfabetik artan sırala.
-        throw new UnsupportedOperationException("TODO R3.1");
+        if (other.getDurationSeconds() == durationSeconds) {
+            return title.compareTo(other.title);
+        } else {
+            return durationSeconds - other.getDurationSeconds();
+        }
+
     }
 
     @Override

@@ -7,9 +7,10 @@ public class HistoryLogger implements PlayerObserver {
 
     @Override
     public void onTrackChanged(Song newSong, int trackIndex) {
-        // TODO [R2.5]: count < entries.length ise entries[count++] içerisine
-        // "#" + (trackIndex + 1) + ": " + newSong.getTitle() formatında kayıt ekle.
-        throw new UnsupportedOperationException("TODO R2.5");
+        if (count < entries.length) {
+            entries[count] = "#" + (trackIndex + 1) + ": " + newSong.getTitle();
+            count++;
+        }
     }
 
     public int getLogCount() {
