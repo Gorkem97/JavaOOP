@@ -21,13 +21,13 @@ public class Pair<K, V> {
     }
 
     public Pair<V, K> swap() {
-        // TODO [G1.1]: key ve value yer değiştirmiş yeni bir Pair<V, K> döndür.
-        throw new UnsupportedOperationException("TODO G1.1");
+        return new Pair<>(value, key);
     }
 
     public <R> Pair<K, R> mapValue(Function<V, R> mapper) {
         // TODO [G1.2]: key aynı kalsın, value'yu mapper.apply(value) ile R tipine dönüştürüp yeni Pair<K, R> döndür.
-        throw new UnsupportedOperationException("TODO G1.2");
+        Pair<K, R> newPair = new Pair<>(key, mapper.apply(value));
+        return newPair;
     }
 
     @Override
